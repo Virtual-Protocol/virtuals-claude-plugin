@@ -1,0 +1,10 @@
+{
+  "extraKnownMarketplaces": {
+    "virtuals": {
+      "source": { "source": "github", "repo": "Virtual-Protocol/virtuals-claude-plugin" }
+    }
+  },
+  "enabledPlugins": {
+    "virtuals-platform@virtuals": true
+  }
+}
