@@ -1,7 +1,6 @@
 ---
 name: internal-app
 description: The rules and setup for building Virtuals internal web apps (tools, dashboards, portals, admin panels) so they host on the company platform (Google Cloud Run, through projects-autodeploy). Use when starting a new internal app, when the user wants to host, deploy, publish, launch, "put it online" or share an app with the team, when moving an app off Railway or Vercel, and whenever work in such an app touches settings or secrets, the database, file uploads, sign-in, background work, the Dockerfile or GitHub Actions.
-allowed-tools: Bash(node ${CLAUDE_SKILL_DIR}/scripts/check.mjs *)
 ---
 
 # Virtuals internal apps
@@ -18,7 +17,7 @@ things only they can do (see "Hand-off").
 ## How an app goes live
 
 1. **Build it in a folder on the builder's computer.** No repo is needed yet. You add the
-   platform files (templates in `${CLAUDE_SKILL_DIR}/templates/`) and keep the app to the
+   platform files (templates in this skill's `templates/` folder) and keep the app to the
    rules below. `platform.yaml` names the builder as `owner`.
 2. **When it's ready, the platform team creates its repo**: private, in the
    `Virtual-Protocol` GitHub organization, with the builder added. You push the code to it
@@ -51,7 +50,7 @@ things only they can do (see "Hand-off").
 | `.github/workflows/deploy.yml` | `deploy.yml` | Deploys on merge to `main`. Copy it unchanged |
 | `.env.example` | (write it) | Every env var the app reads, with a one-line comment and a **fake** value |
 | `CLAUDE.md` (section) | `CLAUDE.md` | Points future sessions in the repo at this skill |
-| `.claude/settings.json` | `claude-settings.json` | Offers this plugin to anyone who opens the repo. Merge if the file exists |
+| `.claude/settings.json` | `claude-settings.json` | Optional, Claude Code only: offers this plugin to anyone who opens the repo. Skip it for other agents |
 
 ### What the platform gives the app
 | Variable | When | Notes |
@@ -177,7 +176,7 @@ take a few seconds.
 Run the checker on the repo root. Every deploy runs the same one:
 
 ```bash
-node ${CLAUDE_SKILL_DIR}/scripts/check.mjs .
+node <this skill's folder>/scripts/check.mjs .
 ```
 
 Fix every ✗. Fix each ! too, or tell the user why it doesn't apply. Then build and start the
